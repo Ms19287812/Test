@@ -1,0 +1,20 @@
+{
+    "URL":[
+            {"type":"epa",
+            "values":[
+                {"stend":"IFT",
+                "URL":"https://epa-ift-sbp.vtb.ru:443/passport/oauth2/"},
+                {"stend":"PP",
+                "URL":"https://epa-rr-sbp.vtb.ru:443/passport/oauth2/"}
+                ]
+            },
+            {"type":"URL",
+            "values":[
+                {"stend":"IFT",
+                "URL":"https://test3.api.vtb.ru:8443/openapi/cross/spbc/sbp/partners/v1/"},
+                {"stend":"PP",
+                "URL":"https://test6.api.vtb.ru:8443/openapi/cross/spbc/sbp/partners/v1/"}
+                ]
+            }
+          ]
+}

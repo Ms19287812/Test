@@ -1,0 +1,17 @@
+{
+    "settings": params
+    [
+        {"scenaries":"name-указать",
+        "agentId":"A10000000010", в стенды
+        "memberId":"100000000005", в стенды
+        "templateVersion": "01",
+        "qrcType": "02",
+        "amount": "301",
+        "qrTtl": "5",
+        "currency": "RUB",
+        "requestId": "18012024_1625",
+        "IntrBkSttlmAmt": "1",
+        "CdtrId": "onestep_tp",
+        "qId":"a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"}
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "clients":[
+            {
+            "id":"1",
+            "name":"Тестовый пример ИФТ",
+            "client_id":"ext.test.f1824a11-7aea-4d50-8078-3f1e96b74e42",
+            "client_secret":"p9280*tih%26LQl8AH",
+            "legalId": "LB0000004543",
+            "account": "40802810101300000026",
+            "merchantId": "MB0000006940",
+            "stand": "IFT"
+            }
+            ]
+}

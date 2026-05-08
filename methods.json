@@ -1,0 +1,85 @@
+{
+    "methods":[
+            {"name":"token",
+            "queue":"1",
+            "client_id_suffix":"%40ext.vtb.ru",
+            "text_border":"",
+            "method_values":[{"client_id":"client_id", "client_secret":"client_secret"}],
+            "mand_previous":[],
+            "returns":[{"access_token":"access_token", "expires_in":"access_token", "token_type":"token_type"}],
+            "headline":"",
+            "verify":"True"
+            },
+
+            {"name":"NSPK_CreateAndGetQRcode",
+            "queue":"2", убрать
+            "client_id_suffix":"",
+            "text_border":"",
+            "method_values":[{"agentId":"agentId", 
+                             "memberId":"memberId", 
+                             "legalId":"legalId", 
+                             "account":"account", 
+                             "merchantId":"merchantId", 
+                             "templateVersion":"templateVersion", 
+                             "qrcType":"qrcType", 
+                             "amount":"amount", 
+                             "qrTtl":"qrTtl", 
+                             "currency":"currency", 
+                             "requestId":"requestId"}],
+            "mand_previous":["token"], убрать сделать обработку результатов в сценарии
+            "returns":[{"qrcId":"data.qrcId"}],
+            "headline":"1",
+            "verify":"False"
+            },
+
+            {"name":"C2B_TestPayment",
+            "queue":"3",
+            "client_id_suffix":"",
+            "text_border":"!!!",
+            "method_values":[{"payload":"!!!https://qr.nspk.ru/!!!qrcId"}],
+            "mand_previous":["token","NSPK_CreateAndGetQRcode"],
+            "returns":[{"qId":"qId", "qrcId":"qrcId"}],
+            "headline":"1",
+            "verify":"False"
+            },
+
+            {"name":"NSPK_GetPaymentStateV2",
+            "queue":"4",
+            "client_id_suffix":"",
+            "text_border":"",
+            "method_values":[{"qId":"qId","qrcId":"qrcId"}],
+            "mand_previous":["token","NSPK_CreateAndGetQRcode", "C2B_TestPayment"],
+            "returns":[{"operationId":"operationId"}],
+            "headline":"1",
+            "verify":"False"
+            },
+            
+            {"name":"C2B_RefundRequest",
+            "queue":"5",
+            "client_id_suffix":"",
+            "text_border":"",
+            "method_values":[{"legalId":"legalId", 
+                             "Account":"account", 
+                             "merchantId":"merchantId", 
+                             "IntrBkSttlmAmt":"IntrBkSttlmAmt",
+                             "CdtrId":"CdtrId",
+                             "TxId":"operationId"}],
+            "mand_previous":["token","NSPK_CreateAndGetQRcode", "C2B_TestPayment"],
+            "returns":[{"MsgId":"MsgId"}],
+            "headline":"1",
+            "verify":"False"
+            },
+
+             {"name":"C2B_RefundGetStatus",
+            "queue":"6",
+            "client_id_suffix":"",
+            "text_border":"",
+            "method_values":[{"MsgId":"MsgId"}],
+            "mand_previous":["token","NSPK_CreateAndGetQRcode", "C2B_TestPayment","C2B_RefundRequest"],
+            "returns":[{}],
+            "headline":"1",
+            "verify":"False"
+            }
+        ]
+
+}

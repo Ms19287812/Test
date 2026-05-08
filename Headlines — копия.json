@@ -1,0 +1,15 @@
+{
+  "headlines": [
+                {
+                "id": "1",
+                "values": [
+                            {
+                                "X-IBM-Client-Id": "@client_id",
+                                "Content-Type": "application/json",
+                                "Accept": "application/json",
+                                "Authorization": "@access_token"
+                            }
+                          ]
+                }
+            ]
+}
