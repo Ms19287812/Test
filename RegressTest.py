@@ -214,7 +214,8 @@ for client_id, client_data in clients.items():
                         insMethodCode.update(insColMethod)
             clients[client_id]['stands'][stand_key].update(insMethodCode)
         
-        #for 
+        for 
+        quitw   q
 
 print(clients)
                 
